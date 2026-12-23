@@ -87,7 +87,7 @@
       <li><b>She went silent when a web transfer failed.</b>Web Asha has no transfer now and offers a ticket.</li>
       <li><b>She offered a ticket without a summary.</b>The summary now comes first, then a clear yes.</li></ul></div>
     <div class="panel"><h2 style="margin-bottom:16px">Still open</h2><ul class="fixes">
-      <li><b>Handover to a person is not proven.</b>It is set up on phone calls, but no transfer has been tested there.</li>
+      <li><b>She skips the summary before a handover.</b>The transfer itself worked on a phone call.</li>
       <li><b>"Five zeros" can be misheard.</b>Saying each digit works.</li>
       <li><b>"Plus 91" stays in the number.</b>The mock API still accepts it.</li>
       <li><b>Hindi and Hinglish are part tested.</b>Only up to the account details.</li></ul></div></div></section>
@@ -118,7 +118,7 @@ function route() {
 }
 function show(d) {
   const calls = d.people, total = calls.length, done = calls.filter(c => c.stage === 4), early = calls.filter(c => c.stage === 0), fresh = calls.filter(c => c.new_setup), freshDone = fresh.filter(c => c.stage === 4);
-  const solved = Math.round(100 * done.length / total), paid = calls.filter(c => c.rupees), avg = paid.reduce((s, c) => s + c.rupees, 0) / paid.length, // Bolna did not charge the failed-transfer call
+  const solved = Math.round(100 * done.filter(c => !c.handover).length / total), paid = calls.filter(c => c.rupees), avg = paid.reduce((s, c) => s + c.rupees, 0) / paid.length, // Bolna did not charge the failed-transfer call
      narrow = matchMedia("(max-width: 960px)");
   $("headline").textContent = `${early.length} of ${total} callers dropped before Asha could verify them`;
   $("story").textContent = `She kept losing digits of their number. Since we fixed that, ${freshDone.length} of ${count(fresh.length, "call")} reached a result. These are test calls made by a person.`;
@@ -134,7 +134,7 @@ function show(d) {
   function drawCalls() {
     const box = $("calls"), rows = calls.filter(c => !mood || c.mood === mood); $("detail") || document.querySelector(".journey").append(detail);
     if (rows.length && !rows.includes(picked)) picked = rows[0];
-    const steps = el("div", "steps", ...STEPS.map((s, i) => { const x = el("span", "", el("b", "", String(rows.filter(c => c.stage >= i).length)), s[0], el("span", "long", s[1])); x.style.left = i * 25 + "%"; return x; }));
+    const steps = el("div", "steps", ...STEPS.map((s, i) => { const x = el("span", "", el("b", "", String(rows.filter(c => i === 3 ? c.line_tested : c.stage >= i).length)), s[0], el("span", "long", s[1])); x.style.left = i * 25 + "%"; return x; }));
     const head = el("div", "cols", el("span"), steps, el("span", "msgs", el("span", "long", "Caller "), "msgs"), el("span")); head.children[2].style.textAlign = "right";
     document.querySelector(".journey").append(detail); detail.classList.remove("inline"); box.replaceChildren(head);
     if (!rows.length) box.append(el("p", "empty", "No calls with this mood yet."));
@@ -156,17 +156,17 @@ function show(d) {
   narrow.addEventListener("change", drawCalls); drawCalls();
 
   const tried = calls.filter(c => c.handover), linked = tried.filter(c => !c.handover.includes("fail")), median = d.real_caller.median_ms;
-  const reading = (name, value, ok, range, note, bad = "Out of range") => {
+  const reading = (name, value, ok, range, note, bad = "Out of range", good = "In range") => {
     const right = el("div", "range");
     if (range) { const [at, from, to, max, label] = range, rail = el("div", "rail"), zone = el("div", "zone"), mark = el("div", "at"), text = el("small", "", label);
       zone.style.left = 100 * from / max + "%"; zone.style.width = 100 * (to - from) / max + "%"; mark.style.left = 100 * Math.min(at / max, 1) + "%"; rail.append(zone);
       from ? text.style.right = 0 : text.style.left = 0; right.append(rail, mark, text); } else { right.style.height = "auto"; right.append(el("p", "quiet", note)); }
-    $("readings").append(el("div", "reading", el("h3", "", name), el("div", "val", value), right, ok ? tag("good", "check", "In range") : tag("bad", "alert", bad)));
+    $("readings").append(el("div", "reading", el("h3", "", name), el("div", "val", value), right, ok ? tag("good", "check", good) : tag("bad", "alert", bad)));
   };
   reading("Solved without a human", solved + "%", solved >= SOLVED_TARGET, [solved, SOLVED_TARGET, 100, 100, `Target: ${SOLVED_TARGET}% or more`]);
   reading("Typical reply time", sec(median), median < REPLY_TARGET * 1000, [median / 1000, 0, REPLY_TARGET, 6, `Target: under ${REPLY_TARGET} s`]);
   reading("Cost per call", rs(avg), avg < HUMAN_RS, [avg, 0, HUMAN_RS, 48, `Below a human call: about Rs ${HUMAN_RS} (estimate)`]);
-  reading("Handover to a person", `${linked.length} of ${tried.length}`, tried.length && linked.length === tried.length, null, "Bolna cannot transfer web calls, so web Asha offers a ticket. Phone transfer is set up but not tested.", "Not working");
+  reading("Handover to a person", `${linked.length} of ${tried.length}`, linked.length > 0, null, "Worked on a phone call. The web call failed: Bolna cannot transfer those, so web Asha now offers a ticket.", "Not working", "Works on phone");
 
   const meter = (box, name, value, parts, max) => { const bar = el("div", "bar2"), sum = parts.reduce((s, p) => s + p[1], 0); bar.style.width = 100 * sum / max + "%";
     parts.forEach(([cls, n, tip]) => { const i = el("i", cls); i.style.flex = n + " 0 0"; i.title = tip; bar.append(i); }); box.append(el("div", "meter", el("p", "", el("span", "", name), el("b", "", value)), bar)); return box.lastChild; };

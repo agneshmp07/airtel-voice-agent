@@ -1,28 +1,28 @@
 {
   "updated": "2026-12-23",
-  "runs": 34,
-  "calls": 49,
-  "failed_runs": 14,
+  "runs": 38,
+  "calls": 52,
+  "failed_runs": 15,
   "real_caller": {
-    "calls": 2,
-    "replies": 34,
-    "median_ms": 2033,
+    "calls": 3,
+    "replies": 55,
+    "median_ms": 1828,
     "worst_ms": 5293,
     "average_hops_ms": {
-      "hearing": 1784,
-      "thinking": 619,
-      "voice": 116
+      "hearing": 1508,
+      "thinking": 613,
+      "voice": 111
     }
   },
   "scripted_caller": {
-    "calls": 27,
-    "replies": 157,
+    "calls": 29,
+    "replies": 163,
     "median_ms": 1640,
     "worst_ms": 2584,
     "average_hops_ms": {
-      "hearing": 1011,
+      "hearing": 1012,
       "thinking": 561,
-      "voice": 112
+      "voice": 111
     }
   },
   "full_call": {
@@ -45,6 +45,7 @@
       "messages": 3,
       "lost": 6,
       "stage": 0,
+      "line_tested": false,
       "left_at": "Giving their details",
       "mood": "Frustrated",
       "rupees": 5.1,
@@ -58,6 +59,7 @@
       "messages": 6,
       "lost": 3,
       "stage": 3,
+      "line_tested": true,
       "left_at": "During the self-fix",
       "mood": "Some friction",
       "rupees": 10.1,
@@ -71,6 +73,7 @@
       "messages": 4,
       "lost": 3,
       "stage": 0,
+      "line_tested": false,
       "left_at": "Giving their details",
       "mood": "Some friction",
       "rupees": 5.1,
@@ -84,6 +87,7 @@
       "messages": 20,
       "lost": 15,
       "stage": 0,
+      "line_tested": false,
       "left_at": "Giving their details",
       "mood": "Frustrated",
       "rupees": 12.7,
@@ -97,6 +101,7 @@
       "messages": 21,
       "lost": 27,
       "stage": 0,
+      "line_tested": false,
       "left_at": "Handover failed",
       "mood": "Frustrated",
       "rupees": 0.0,
@@ -110,6 +115,7 @@
       "messages": 21,
       "lost": 15,
       "stage": 0,
+      "line_tested": false,
       "left_at": "Giving their details",
       "mood": "Some friction",
       "rupees": 10.1,
@@ -123,6 +129,7 @@
       "messages": 21,
       "lost": 11,
       "stage": 0,
+      "line_tested": false,
       "left_at": "Giving their details",
       "mood": "Frustrated",
       "rupees": 10.1,
@@ -136,6 +143,7 @@
       "messages": 11,
       "lost": 3,
       "stage": 4,
+      "line_tested": true,
       "left_at": "Finished",
       "mood": "Smooth",
       "rupees": 12.7,
@@ -149,11 +157,26 @@
       "messages": 25,
       "lost": 3,
       "stage": 4,
+      "line_tested": true,
       "left_at": "Finished",
       "mood": "Smooth",
       "rupees": 19.3,
       "new_setup": true,
       "handover": null
+    },
+    {
+      "id": "6cebd4ac",
+      "time": "13:14",
+      "seconds": 178,
+      "messages": 23,
+      "lost": 2,
+      "stage": 4,
+      "line_tested": false,
+      "left_at": "Finished",
+      "mood": "Smooth",
+      "rupees": 16.6,
+      "new_setup": true,
+      "handover": "transfer-completed"
     }
   ],
   "scenarios": [
@@ -165,12 +188,12 @@
     {
       "name": "Outage (Rohit)",
       "result": "PASS",
-      "run": 19
+      "run": 35
     },
     {
       "name": "Data used up (Sneha)",
       "result": "PASS",
-      "run": 20
+      "run": 38
     },
     {
       "name": "Wrong last 4, twice",
@@ -189,8 +212,8 @@
     },
     {
       "name": "Asks for a human",
-      "result": "INCOMPLETE",
-      "run": 33
+      "result": "FAIL",
+      "run": 36
     },
     {
       "name": "Messy number with +91",

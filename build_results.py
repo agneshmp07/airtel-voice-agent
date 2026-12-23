@@ -79,7 +79,7 @@ def journey(call, debug):
     transfer = call.get("transfer_call_data") or {}
     return {
         "id": call["id"][:8], "time": started.strftime("%H:%M"), "seconds": round(call["conversation_duration"]),
-        "messages": len(lines) - lost, "lost": lost, "stage": stage, "left_at": "Handover failed" if "fail" in str(transfer.get("status")) else LEFT_AT[stage], "mood": mood,
+        "messages": len(lines) - lost, "lost": lost, "stage": stage, "line_tested": "run_line_test" in ran, "left_at": "Handover failed" if "fail" in str(transfer.get("status")) else LEFT_AT[stage], "mood": mood,
         "rupees": round(call["total_cost"] / 100 * RS_PER_USD, 1),
         "new_setup": debug["execution"]["usage_breakdown"].get("transcriber_provider") == "deepgram",
         "handover": None if not transfer else transfer.get("status") or "unknown",

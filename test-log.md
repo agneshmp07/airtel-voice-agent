@@ -38,6 +38,10 @@ Every run is kept, including fails. One fix at a time, then retest.
 | 32 | 2026-12-23 13:02 (call e4e1f5cd) | Scripted caller (computer voice, web call) | S4 Wrong last 4, twice | v14: prompt rule for web calls | FAIL | Verification was right (checked twice, nothing shared), but she offered a person, which a web call cannot do. |
 | 33 | 2026-12-23 13:05 (call ccbca1b9) | Scripted caller (computer voice, web call) | S7 Asks for a technician now | v15: separate web agent, no transfer tool | INCOMPLETE | Web part works: said she cannot connect a person on a web call and did not go silent. The transfer itself still needs a phone call with a second phone. |
 | 34 | 2026-12-23 13:05 (call a064f744) | Scripted caller (computer voice, web call) | S4 Wrong last 4, twice | v15: separate web agent, no transfer tool | PASS | Checked twice, shared nothing, asked the caller to call from a phone to reach a person. |
+| 35 | 2026-12-23 13:14 (call 6cebd4ac) | Real caller (phone call) | S2 Outage, Rohit | v15: phone agent with transfer | PASS | One digit was lost at first; the API refused the 9 digits and she asked again. Then verified, outage in Koramangala, fix by 6 PM. No line test, no ticket. |
+| 36 | 2026-12-23 13:14 (call 6cebd4ac) | Real caller (phone call) | S7 Asks for a technician | v15: phone agent with transfer | FAIL | Same call as run 35. The transfer worked: Bolna shows "transfer-completed", answered on the support number for 8 seconds. But she skipped the two-sentence summary the brief asks for. One phone was used for both sides, so two people talking was not checked. |
+| 37 | 2026-12-23 13:21 (call aa25f7fc) | Scripted caller (computer voice, web call) | Number read-back, Rohit | v16: pause after every digit | PASS | Read "9, 1, 0, 0, 0 ... 0, 0, 2, 0, 1" slowly and sent the right 10 digits. Short call: stopped after verification. |
+| 38 | 2026-12-23 13:21 (call d5b76801) | Scripted caller (computer voice, web call) | S3 Data used up, Sneha | v16: pause after every digit | PASS | Slow read-back, right 10 digits, said all 50 GB is used and valid till December 31, offered a person. No other tool. |
 
 ## Fix log
 
@@ -56,6 +60,7 @@ Every run is kept, including fails. One fix at a time, then retest.
 | 21 | VERIFY: call verify_account on every retry, never say digits match or not without it, and offer a person after two fails. ASK FIRST: fixed sentence after verification, no plan details unasked. | Run 21: she claimed a mismatch without checking. Runs 16, 18 and 19: plan details read out unasked. Two edits in one version (deadline). Retested in runs 23 to 27. |
 | 28 | HUMAN: a caller who wants to speak to a technician now is transferred; a technician visit is still a ticket. | Owner's request. Deployed, not tested yet: run 28 never got past the number. |
 | 30, 31, 32 | The web page now uses its own agent, built by deploy.py from the same prompt but without transfer_call. The phone agent keeps it. | Bolna cannot transfer web calls, and a failed transfer ends in silence. A prompt rule alone did not hold (run 31). Retested in runs 33 and 34. |
+| 35 | Digits and ticket IDs are now written with a comma after each one and a longer pause after the fifth. Call verify_account at once, with no comment on the digit count. | The user heard the number read in one rush. In run 35 every digit was heard correctly, but she wrote it as one run with no groups, dropped a zero and wrongly said "only nine digits". Retested in runs 37 and 38: the read-back takes about 2 seconds longer. |
 
 ## Automated checks (check_calls.py)
 

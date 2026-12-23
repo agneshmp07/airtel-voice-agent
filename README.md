@@ -54,9 +54,9 @@ Measured on 23 December 2026 from Bolna's call logs.
 | Measure | Result |
 |---|---|
 | Full spoken English call to a ticket | Pass (run 16) |
-| Brief scenarios passed | 6 of 12. "Plus 91" fails, two calls did not finish, three are not run |
-| Reply time, real caller | median 2.0 s, worst 5.3 s (2 calls, 34 replies) |
-| Reply time, scripted computer voice | median 1.6 s, worst 2.6 s (27 calls, 157 replies) |
+| Brief scenarios passed | 6 of 12. "Plus 91" and asking for a human fail (the transfer works, the summary was skipped), one call did not finish, three are not run |
+| Reply time, real caller | median 1.8 s, worst 5.3 s (3 calls, 55 replies) |
+| Reply time, scripted computer voice | median 1.6 s, worst 2.6 s (29 calls, 163 replies) |
 | Cost of the full call | $0.1375 for 131 seconds |
 
 Most of the reply time is waiting to be sure the caller has finished. Shorter waits made Asha cut in while callers read out their number.
@@ -65,6 +65,6 @@ Most of the reply time is waiting to be sure the caller has finished. Shorter wa
 
 - "Five zeros" can be misheard. Saying each digit works.
 - "Plus 91" before the number: Asha sends 12 digits. The mock API still accepts it.
-- Transfer to a human or technician is set up on the phone agent but not tested end to end. Bolna cannot transfer web calls, so `deploy.py` builds a second agent for the web page without that tool; it offers a ticket instead.
+- Transfer to a human or technician works on phone calls (run 36: answered on the support number), but Asha skipped the short summary first. Two people talking after the transfer was not checked. Bolna cannot transfer web calls, so `deploy.py` builds a second agent for the web page without that tool; it offers a ticket instead.
 - Hindi and Hinglish are tested only up to the account details.
 - The Mesa Sandbox API has no notify or handoff endpoint (checked in its public API list), so Asha sends no Telegram message or email. The action outside the call is the ticket, sent to `POST /v1/telecom/tickets`.

@@ -1,0 +1,67 @@
+{
+  "agent_name": "Asha - Airtel Internet Support",
+  "agent_type": "other",
+  "agent_welcome_message": "Hi, I'm Asha, Airtel's AI support assistant. Please tell me your registered mobile number.",
+  "webhook_url": null,
+  "tasks": [
+    {
+      "task_type": "conversation",
+      "toolchain": {"execution": "sequential", "pipelines": [["transcriber", "llm", "synthesizer"]]},
+      "tools_config": {
+        "llm_agent": {
+          "agent_type": "simple_llm_agent",
+          "agent_flow_type": "streaming",
+          "llm_config": {
+            "provider": "azure",
+            "model": "azure/gpt-4.1-mini",
+            "temperature": 0.1,
+            "max_tokens": 150,
+            "fallbacks": [{"provider": "openai", "model": "gpt-4.1-mini"}]
+          }
+        },
+        "transcriber": {
+          "provider": "sarvam",
+          "model": "saaras:v4",
+          "language": "en",
+          "stream": true,
+          "endpointing": 250,
+          "keywords": "Airtel, Xstream Fiber, Koramangala, Powai",
+          "fallbacks": [{"provider": "deepgram", "model": "nova-3"}]
+        },
+        "synthesizer": {
+          "provider": "sarvam",
+          "provider_config": {"voice": "Ritu", "voice_id": "ritu", "model": "bulbul:v3", "language": "en"},
+          "stream": true,
+          "buffer_size": 100,
+          "audio_format": "wav",
+          "fallbacks": [
+            {"provider": "elevenlabs", "provider_config": {"voice": "Customer Care Tripti", "voice_id": "1Z7Y8o9cvUeWq8oLKgMY", "model": "eleven_flash_v2_5"}}
+          ]
+        },
+        "multilingual_config": {
+          "enabled": true,
+          "active_language": "en",
+          "language_switch_trigger": "requested_or_auto_detected",
+          "languages": {
+            "en": {
+              "transcriber": {"language": "en"},
+              "synthesizer": {"provider": "sarvam", "provider_config": {"voice": "Ritu", "voice_id": "ritu", "model": "bulbul:v3", "language": "en"}}
+            },
+            "hi": {
+              "transcriber": {"language": "hi"},
+              "synthesizer": {"provider": "sarvam", "provider_config": {"voice": "Ritu", "voice_id": "ritu", "model": "bulbul:v3", "language": "hi"}}
+            }
+          }
+        },
+        "input": {"provider": "plivo", "format": "wav"},
+        "output": {"provider": "plivo", "format": "wav"}
+      },
+      "task_config": {
+        "hangup_after_silence": 15,
+        "incremental_delay": 400,
+        "number_of_words_for_interruption": 2,
+        "call_terminate": 600
+      }
+    }
+  ]
+}

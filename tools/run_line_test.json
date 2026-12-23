@@ -1,0 +1,20 @@
+{
+  "name": "run_line_test",
+  "description": "Use only after verified is true, data is left and check_outage found no outage.",
+  "pre_call_message": "I am running a quick test on your line. This takes a moment.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "mobile": {"type": "string", "description": "Caller's 10-digit mobile number."}
+    },
+    "required": ["mobile"]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {"mobile": "%(mobile)s"},
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/line-test",
+    "api_token": "Bearer ${MESA_API_KEY}",
+    "headers": {}
+  }
+}

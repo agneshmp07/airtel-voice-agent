@@ -1,0 +1,20 @@
+{
+  "name": "transfer_call",
+  "description": "Use when the caller asks for a human or accepts your offer of one.",
+  "pre_call_message": "Sure, I am connecting you to a person now. Please stay on the line.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "call_sid": {"type": "string", "description": "unique call id"}
+    },
+    "required": ["call_sid"]
+  },
+  "key": "transfer_call",
+  "value": {
+    "method": "POST",
+    "param": "{\"call_transfer_number\": \"${TRANSFER_NUMBER}\", \"call_sid\": \"%(call_sid)s\"}",
+    "url": null,
+    "api_token": null,
+    "headers": {}
+  }
+}

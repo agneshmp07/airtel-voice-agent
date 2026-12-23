@@ -1,0 +1,23 @@
+{
+  "name": "raise_ticket",
+  "description": "Use only after you read the summary back and the caller said a clear yes. Not for callers who ask for a human.",
+  "pre_call_message": "I am raising a ticket for our technical team now.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "mobile": {"type": "string", "description": "Caller's 10-digit mobile number."},
+      "issue": {"type": "string", "enum": ["no_internet", "slow_speed", "no_signal", "billing", "other"], "description": "One of: no_internet, slow_speed, no_signal, billing, other."},
+      "priority": {"type": "string", "enum": ["P1", "P2", "P3"], "description": "P1, P2 or P3. Use the recommended_priority from run_line_test if there is one, else P3."},
+      "summary": {"type": "string", "description": "One or two sentences: what the caller said and what was tried."}
+    },
+    "required": ["mobile", "issue", "priority", "summary"]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {"mobile": "%(mobile)s", "issue": "%(issue)s", "priority": "%(priority)s", "summary": "%(summary)s"},
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/tickets",
+    "api_token": "Bearer ${MESA_API_KEY}",
+    "headers": {}
+  }
+}

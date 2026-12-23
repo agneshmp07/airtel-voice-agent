@@ -39,7 +39,6 @@
           "language": "en",
           "stream": true,
           "endpointing": 500,
-          "keywords": "Airtel, Xstream Fiber, Koramangala, Powai",
           "fallbacks": [
             {
               "provider": "deepgram",

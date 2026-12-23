@@ -16,6 +16,7 @@ Every run is kept, including fails. One fix at a time, then retest.
 | 1 | TICKET rule: spell out the one-sentence summary read-back and forbid saying the priority. | Run 1 skipped the read-back the brief requires before raise_ticket. |
 | 3 | VERIFY rule: never ask to drop 91; strip a country code only for "plus 91" or 12 digits; say only "Go on" until 10 digits are heard. | Run 3: a 10-digit number starting with 91 was treated as a country code, and fragments got full replies. Endpointing left at 250 ms for now (one change at a time). |
 | 4 | ASK FIRST rule: after verification, greet by name and ask what is wrong before any check; share plan or data only when relevant. STYLE: warm, everyday words, one brief acknowledgment, no narrating or counting digits aloud, "Mm-hmm, go on" for partial numbers. | Run 4 (user feedback): Asha ran the checks and gave the fix before the caller described the problem, and sounded scripted ("I have 7 digits so far", plan details read out unasked). Two prompt edits in one version, both about conversation flow; voice not changed. |
+| 4b | Voice: main TTS switched from Sarvam bulbul:v3 Ritu to ElevenLabs eleven_flash_v2_5 "Monika Sogam - Friendly Customer Care Agent"; Ritu becomes the fallback. English and Hindi use the same voice. | User feedback after run 4: the voice sounded robotic and uncomfortable. Chosen by description (customer-care Indian female), not by ear. Deviates from the original spec (Sarvam main). |
 
 ## Automated checks (check_calls.py)
 

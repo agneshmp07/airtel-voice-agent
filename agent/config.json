@@ -6,7 +6,16 @@
   "tasks": [
     {
       "task_type": "conversation",
-      "toolchain": {"execution": "sequential", "pipelines": [["transcriber", "llm", "synthesizer"]]},
+      "toolchain": {
+        "execution": "sequential",
+        "pipelines": [
+          [
+            "transcriber",
+            "llm",
+            "synthesizer"
+          ]
+        ]
+      },
       "tools_config": {
         "llm_agent": {
           "agent_type": "simple_llm_agent",
@@ -16,7 +25,12 @@
             "model": "azure/gpt-4.1-mini",
             "temperature": 0.1,
             "max_tokens": 150,
-            "fallbacks": [{"provider": "openai", "model": "gpt-4.1-mini"}]
+            "fallbacks": [
+              {
+                "provider": "openai",
+                "model": "gpt-4.1-mini"
+              }
+            ]
           }
         },
         "transcriber": {
@@ -26,16 +40,33 @@
           "stream": true,
           "endpointing": 250,
           "keywords": "Airtel, Xstream Fiber, Koramangala, Powai",
-          "fallbacks": [{"provider": "deepgram", "model": "nova-3"}]
+          "fallbacks": [
+            {
+              "provider": "deepgram",
+              "model": "nova-3"
+            }
+          ]
         },
         "synthesizer": {
-          "provider": "sarvam",
-          "provider_config": {"voice": "Ritu", "voice_id": "ritu", "model": "bulbul:v3", "language": "en"},
+          "provider": "elevenlabs",
+          "provider_config": {
+            "voice": "Monika Sogam - Friendly Customer Care Agent",
+            "voice_id": "2bNrEsM0omyhLiEyOwqY",
+            "model": "eleven_flash_v2_5"
+          },
           "stream": true,
           "buffer_size": 100,
           "audio_format": "wav",
           "fallbacks": [
-            {"provider": "elevenlabs", "provider_config": {"voice": "Customer Care Tripti", "voice_id": "1Z7Y8o9cvUeWq8oLKgMY", "model": "eleven_flash_v2_5"}}
+            {
+              "provider": "sarvam",
+              "provider_config": {
+                "voice": "Ritu",
+                "voice_id": "ritu",
+                "model": "bulbul:v3",
+                "language": "en"
+              }
+            }
           ]
         },
         "multilingual_config": {
@@ -44,17 +75,63 @@
           "language_switch_trigger": "requested_or_auto_detected",
           "languages": {
             "en": {
-              "transcriber": {"language": "en"},
-              "synthesizer": {"provider": "sarvam", "provider_config": {"voice": "Ritu", "voice_id": "ritu", "model": "bulbul:v3", "language": "en"}}
+              "transcriber": {
+                "language": "en"
+              },
+              "synthesizer": {
+                "provider": "elevenlabs",
+                "provider_config": {
+                  "voice": "Monika Sogam - Friendly Customer Care Agent",
+                  "voice_id": "2bNrEsM0omyhLiEyOwqY",
+                  "model": "eleven_flash_v2_5"
+                },
+                "fallbacks": [
+                  {
+                    "provider": "sarvam",
+                    "provider_config": {
+                      "voice": "Ritu",
+                      "voice_id": "ritu",
+                      "model": "bulbul:v3",
+                      "language": "en"
+                    }
+                  }
+                ]
+              }
             },
             "hi": {
-              "transcriber": {"language": "hi"},
-              "synthesizer": {"provider": "sarvam", "provider_config": {"voice": "Ritu", "voice_id": "ritu", "model": "bulbul:v3", "language": "hi"}}
+              "transcriber": {
+                "language": "hi"
+              },
+              "synthesizer": {
+                "provider": "elevenlabs",
+                "provider_config": {
+                  "voice": "Monika Sogam - Friendly Customer Care Agent",
+                  "voice_id": "2bNrEsM0omyhLiEyOwqY",
+                  "model": "eleven_flash_v2_5"
+                },
+                "fallbacks": [
+                  {
+                    "provider": "sarvam",
+                    "provider_config": {
+                      "voice": "Ritu",
+                      "voice_id": "ritu",
+                      "model": "bulbul:v3",
+                      "language": "hi"
+                    }
+                  }
+                ]
+              }
             }
           }
         },
-        "input": {"provider": "plivo", "format": "wav"},
-        "output": {"provider": "plivo", "format": "wav"}
+        "input": {
+          "provider": "plivo",
+          "format": "wav"
+        },
+        "output": {
+          "provider": "plivo",
+          "format": "wav"
+        }
       },
       "task_config": {
         "hangup_after_silence": 15,

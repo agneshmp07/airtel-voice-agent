@@ -1,7 +1,7 @@
 {
   "agent_name": "Asha - Airtel Internet Support",
   "agent_type": "other",
-  "agent_welcome_message": "Hi, I'm Asha, Airtel's AI support assistant. Please tell me your registered mobile number.",
+  "agent_welcome_message": "Hi, I'm Asha, Airtel's AI support assistant. Please tell me your ten digit mobile number, one digit at a time.",
   "webhook_url": null,
   "tasks": [
     {
@@ -34,15 +34,15 @@
           }
         },
         "transcriber": {
-          "provider": "sarvam",
-          "model": "saaras:v4",
+          "provider": "deepgram",
+          "model": "nova-3",
           "language": "en",
           "stream": true,
-          "endpointing": 500,
+          "endpointing": 700,
           "fallbacks": [
             {
-              "provider": "deepgram",
-              "model": "nova-3"
+              "provider": "sarvam",
+              "model": "saaras:v4"
             }
           ]
         },
@@ -135,7 +135,7 @@
       "task_config": {
         "hangup_after_silence": 15,
         "incremental_delay": 400,
-        "number_of_words_for_interruption": 2,
+        "number_of_words_for_interruption": 0,
         "call_terminate": 600
       }
     }

@@ -1,45 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Talk to Asha: internet support voice agent demo</title>
-  <style>
-    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #F2F4F7; color: #1D2433; }
-    main { max-width: 640px; margin: 0 auto; padding: 48px 24px; }
-    h1 { font-size: 32px; margin: 0 0 8px; }
-    p { font-size: 17px; line-height: 1.5; }
-    .card { background: #fff; border-radius: 12px; padding: 20px 24px; margin: 24px 0; }
-    .card h2 { font-size: 18px; margin: 0 0 8px; }
-    table { border-collapse: collapse; width: 100%; font-size: 16px; }
-    td { padding: 6px 0; border-bottom: 1px solid #D5DAE1; }
-    td:first-child { color: #4A5568; width: 45%; }
-    .note { font-size: 13px; color: #4A5568; }
-    .widget { margin: 24px 0; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk to Asha: internet support voice agent demo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c3b31'/%3E%3Cpath d='M9 23l7-15 7 15M12 18h8' fill='none' stroke='%23f3b61f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="style.css">
+<style>
+  .hero { padding: 40px 0 56px; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px 64px; align-items: center; }
+  .hero h1 { font-size: 3.25rem; } .hero p { font-size: 1.1875rem; color: var(--on-shell-2); max-width: 44ch; margin-top: 14px; }
+  .widget { min-height: 190px; display: grid; }
+  main.wrap { padding-top: 32px; } .try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 56px; align-items: start; }
+  .try h2 { font-size: 1.5rem; margin-bottom: 6px; } .seg { margin-top: 18px; } .seg button { min-height: 44px; }
+  dt { color: var(--ink-2); } dd { margin: 0 0 18px; font-weight: 700; } dl { margin: 0; } dl :last-child { margin-bottom: 0; }
+  .digits { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; } .digits b { width: 34px; height: 44px; display: grid; place-items: center; border-radius: 6px; background: var(--zone); font-size: 1.5rem; }
+  .say { font-size: 1.25rem; } .tips { margin: 18px 0 0; padding-left: 20px; } .tips li { margin: 6px 0; }
+  @media (max-width: 860px) { .hero, .try { grid-template-columns: minmax(0, 1fr); } .hero { padding: 28px 0 36px; } .hero h1 { font-size: 2.5rem; } .hero p { font-size: 1.0625rem; } }
+  @media (max-width: 400px) { .digits { gap: 3px; } .digits b { width: 28px; font-size: 1.25rem; } }
+</style>
 </head>
 <body>
-<main>
-  <h1>Talk to Asha</h1>
-  <p>Asha is an AI voice agent for "my internet is not working" calls. She checks the account, the area and the line, then gives one clear next step. Speak in English or Hindi.</p>
-
-  <div class="widget">
-    <!-- public-key is a pk_ widget key: it starts web calls only from this site, within its limits. -->
-    <bolna-widget agent-id="049b7b8e-79c2-430d-bd48-ac1ce8b4d9cf" public-key="pk_e9c68fa67bd028b6f2a756c6a24498e0" variant="card" heading="Talk to Asha" subheading="Internet support · English or Hindi" color="#1D2433" theme="light"></bolna-widget>
-  </div>
-
-  <div class="card">
-    <h2>Try it with a test account</h2>
-    <table>
-      <tr><td>Mobile number</td><td>9100000204</td></tr>
-      <tr><td>Last 4 of account</td><td>3388</td></tr>
-      <tr><td>Say</td><td>"My internet is not working since morning"</td></tr>
-    </table>
-    <p class="note">Other test accounts: 9100000201 / 4821 (area outage), 9100000202 / 1137 (data used up). Allow microphone access when the browser asks. Calls end after 5 minutes.</p>
-  </div>
-
-  <p class="note">Mesa School case study by Agnesh M P. Mock API and mock data. Not affiliated with or endorsed by Airtel.</p>
+<header class="shell">
+  <div class="wrap bar"><a class="brand" href="./" aria-current="page">Asha</a><nav aria-label="Site"><a href="dashboard.html">See the dashboard</a></nav></div>
+  <div class="wrap"><div class="hero"><div><h1>Internet not working? Talk to Asha.</h1><p>Asha is an AI voice agent. She checks your account, your area and your line, then gives you one clear next step. Speak in English or Hindi.</p></div>
+    <div class="widget">
+      <!-- public-key is a pk_ widget key: it starts web calls only from this site, within its limits. -->
+      <bolna-widget agent-id="07de75a4-9e8a-4df0-ad62-7c163e7b6150" public-key="pk_e9c68fa67bd028b6f2a756c6a24498e0" variant="card" heading="Talk to Asha" subheading="Internet support · English or Hindi" color="#0c3b31" theme="light"></bolna-widget>
+    </div></div></div>
+</header>
+<main class="wrap">
+  <section class="panel try">
+    <div><h2>Pick who you are calling as</h2><p class="quiet">Each test account has a different problem.</p><div class="seg" id="who" role="group" aria-label="Test account"></div>
+      <ul class="tips"><li>Allow the microphone when your browser asks.</li><li>Say each digit on its own, such as "zero zero", not "double zero".</li><li>Calls end after 5 minutes. Web calls cannot be transferred to a person.</li></ul></div>
+    <dl aria-live="polite"><dt>Your mobile number</dt><dd class="digits" id="mobile"></dd><dt>Last 4 digits of your account</dt><dd class="digits" id="last4"></dd><dt>Then say</dt><dd class="say">"My internet is not working since morning"</dd></dl>
+  </section>
+  <footer>Mesa School case study by Agnesh M P. Mock API and mock data. Not affiliated with or endorsed by Airtel.</footer>
 </main>
+<script>
+const accounts = [["Kiran: line fault", "9100000204", "3388"], ["Rohit: area outage", "9100000201", "4821"], ["Sneha: data used up", "9100000202", "1137"]];
+const boxes = (id, digits) => { const e = document.getElementById(id); e.replaceChildren(...[...digits].map(d => Object.assign(document.createElement("b"), { textContent: d }))); };
+const who = document.getElementById("who");
+accounts.forEach(([name, mobile, last4], i) => {
+  const b = Object.assign(document.createElement("button"), { type: "button", textContent: name });
+  b.onclick = () => { [...who.children].forEach(x => x.setAttribute("aria-pressed", x === b)); boxes("mobile", mobile); boxes("last4", last4); };
+  b.setAttribute("aria-pressed", false); who.append(b); if (!i) b.click();
+});
+</script>
 <script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
 </body>
 </html>

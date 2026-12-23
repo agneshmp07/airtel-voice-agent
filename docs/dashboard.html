@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asha: call dashboard (test data)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c3b31'/%3E%3Cpath d='M9 23l7-15 7 15M12 18h8' fill='none' stroke='%23f3b61f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="style.css">
+<style>
+  .verdict { padding-top: 36px; padding-bottom: 104px; display: grid; gap: 10px; }
+  .verdict h1 { font-size: 2.5rem; max-width: 24ch; } .verdict p { color: var(--on-shell-2); font-size: 1.125rem; max-width: 62ch; }
+  .lift { margin-top: -72px; } .view { display: grid; gap: 20px; }
+  .view.plain { padding-top: 32px; } .view.plain h1 { font-size: 2rem; }
+  .head { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; margin-bottom: 18px; } h2 { font-size: 1.375rem; }
+
+  .journey { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; }
+  .cols, .call { display: grid; grid-template-columns: 52px minmax(0, 1fr) 84px 24px; gap: 0 16px; align-items: center; }
+  .cols { font-size: .875rem; color: var(--ink-2); padding: 0 12px 8px; align-items: end; }
+  .steps { position: relative; height: 46px; } .steps > span { position: absolute; bottom: 0; transform: translateX(-50%); text-align: center; line-height: 1.2; white-space: nowrap; }
+  .steps > span:first-child { transform: none; text-align: left; } .steps > span:last-child { transform: translateX(-100%); text-align: right; }
+  .steps b { display: block; font-size: 1.25rem; color: var(--ink); }
+  .call { width: 100%; min-height: 44px; border: 0; background: none; border-radius: 8px; padding: 0 12px; text-align: left; transition: background-color .18s; }
+  .call:hover { background: var(--surface-2); } .call[aria-pressed="true"] { background: #e2eee7; }
+  .call time { font-weight: 600; } .call .msgs { text-align: right; }
+  .track { position: relative; height: 12px; display: block; } .track::before { content: ""; position: absolute; inset: 5px 0; background: var(--line); }
+  .track i { position: absolute; top: 2px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #b7c9bf; } .track i:first-of-type { margin-left: 0; } .track i:last-of-type { margin-left: -8px; }
+  .track .go { position: absolute; left: 0; top: 3px; height: 6px; border-radius: 3px; background: currentColor; } .track .end { position: absolute; top: -4px; margin-left: -10px; width: 20px; height: 20px; border-radius: 50%; background: currentColor; display: grid; place-items: center; } .track .end .ico { width: 12px; height: 12px; stroke: #fff; stroke-width: 3; }
+  .c-good { color: var(--good); } .c-warn { color: #b26d00; } .c-bad { color: var(--bad); }
+  .fix { display: flex; align-items: center; gap: 12px; margin: 8px 12px; color: var(--zone-ink); font-weight: 600; font-size: .9375rem; } .fix::before, .fix::after { content: ""; flex: 1; border-top: 2px dashed #8fc3a8; }
+  .detail { background: var(--surface-2); border-radius: 8px; padding: 18px; align-self: start; } .detail h3 { font-size: 1.125rem; margin-bottom: 10px; }
+  dl { margin: 14px 0 0; } dl div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); } dt { color: var(--ink-2); } dd { margin: 0; font-weight: 600; text-align: right; }
+  .journey .detail.inline { margin: 4px 0 10px; } .empty { padding: 24px 12px; }
+
+  .reading { display: grid; grid-template-columns: 210px 120px minmax(0, 1fr) 150px; gap: 8px 24px; align-items: center; padding: 16px 0; border-top: 1px solid var(--line); } .reading:first-of-type { border-top: 0; }
+  .reading h3 { font-size: 1.0625rem; } .reading .val { font-size: 1.75rem; font-weight: 700; line-height: 1.1; } .reading .tag { justify-self: end; }
+  .range { position: relative; height: 40px; } .range .rail { position: absolute; inset: 6px 0 auto; height: 12px; border-radius: 6px; background: #e3e9e5; overflow: hidden; } .range .zone { position: absolute; top: 0; bottom: 0; background: #93cfae; }
+  .range .at { position: absolute; top: 0; width: 6px; height: 24px; margin-left: -3px; border-radius: 3px; background: var(--ink); box-shadow: 0 0 0 2px #fff; } .range small { position: absolute; top: 24px; font-size: .875rem; color: var(--zone-ink); white-space: nowrap; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .meter { margin-top: 18px; } .meter p { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; } .meter b { font-size: 1.125rem; } .meter .bar2 { display: flex; gap: 2px; height: 26px; } .bar2 i { border-radius: 4px; }
+  .hearing { background: var(--hearing); } .thinking { background: var(--thinking); } .voice { background: var(--voice); } .asha { background: var(--shell-2); } .human { background: #a9bbb2; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 18px 0 0; } .key span { display: inline-flex; align-items: center; gap: 7px; } .key i { width: 12px; height: 12px; border-radius: 3px; }
+  .note { margin-top: 18px; padding: 12px 14px; border-radius: 8px; background: var(--surface-2); }
+  .tests { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; } .tests li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); min-height: 52px; }
+  .fixes { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; } .fixes b { display: block; }
+  [hidden] { display: none !important; }
+  .skeleton { height: 420px; background: #dbe6e0; border-radius: var(--r); }
+  @media (max-width: 960px) { .journey { grid-template-columns: 1fr; } .reading { grid-template-columns: 1fr auto; } .reading .range { grid-column: 1 / -1; order: 4; } .reading .val { order: 1; text-align: right; } .reading .tag { order: 3; justify-self: start; grid-column: 1 / -1; } .two, .tests { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) {
+    .verdict { padding-top: 24px; padding-bottom: 96px; } .verdict h1 { font-size: 1.875rem; } .verdict p { font-size: 1rem; }
+    .bar { padding-top: 10px; padding-bottom: 8px; } .bar nav { order: 3; flex-basis: 100%; margin: 0 -8px; } .bar nav a { padding: 10px; } .bar .btn { margin-left: auto; }
+    .cols, .call { grid-template-columns: 44px minmax(0, 1fr) 30px; gap: 0 12px; padding-left: 4px; padding-right: 4px; } .cols > :last-child, .call > .ico { display: none; } .steps span { font-size: .75rem; } .long { display: none; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11m0-11l-11 11"/></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><path d="M12 5v9m0 4.5v.1"/></symbol>
+  <symbol id="dash" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.6a11 11 0 0 0 5 5L15 13l5 2v4a1.8 1.8 0 0 1-2 1.8A15.5 15.5 0 0 1 3.2 6 1.8 1.8 0 0 1 5 4z"/></symbol>
+</svg>
+<header class="shell">
+  <div class="wrap bar"><a class="brand" href="./">Asha</a>
+    <nav aria-label="Dashboard"><a href="#overview">Calls</a><a href="#speed">Speed and cost</a><a href="#tests">Tests</a></nav>
+    <a class="btn" href="./"><svg class="ico" aria-hidden="true"><use href="#phone"/></svg>Call Asha</a></div>
+  <div class="wrap verdict" id="verdict"><h1 id="headline">Loading the calls</h1><p id="story"></p></div>
+</header>
+<main class="wrap">
+  <div class="skeleton lift" id="loading"></div>
+  <section class="view lift" id="overview" hidden aria-label="Calls">
+    <div class="panel"><div class="head"><h2>Where each call ended</h2><div class="seg" id="moods" role="group" aria-label="Filter calls by caller mood"></div></div>
+      <div class="journey"><div id="calls"></div><aside class="detail" id="detail" aria-live="polite"></aside></div></div>
+    <div class="panel"><h2 style="margin-bottom:8px">Is Asha in the healthy range?</h2><div id="readings"></div></div>
+  </section>
+  <section class="view plain" id="speed" hidden><h1>Speed and cost</h1><div class="two">
+    <div class="panel"><h2>Where the wait comes from</h2><div id="waits"></div><p class="key"><span><i class="hearing"></i>Hearing the caller finish</span><span><i class="thinking"></i>Thinking</span><span><i class="voice"></i>Voice</span></p><p class="note" id="waitnote"></p></div>
+    <div class="panel"><h2>What a call costs</h2><div id="costs"></div><p class="note">A call Asha cannot solve still needs a human. She saves money only above 46% solved (estimate, at 3 minutes a call).</p></div></div></section>
+  <section class="view plain" id="tests" hidden><h1 id="testhead"></h1>
+    <div class="panel"><div class="head"><h2>The brief's 12 scenarios</h2><div class="seg" id="results" role="group" aria-label="Filter scenarios by result"></div></div><ul class="tests" id="scenarios"></ul></div>
+    <div class="two"><div class="panel"><h2 style="margin-bottom:16px">Fixed</h2><ul class="fixes">
+      <li><b>Asha talked over callers reading their number.</b>She now reads the digits back and asks if there is more.</li>
+      <li><b>She said digits did not match without checking.</b>Every retry now runs the account check.</li>
+      <li><b>She heard keywords nobody said.</b>The boosted keywords are gone.</li>
+      <li><b>She went silent when a web transfer failed.</b>Web Asha has no transfer now and offers a ticket.</li>
+      <li><b>She offered a ticket without a summary.</b>The summary now comes first, then a clear yes.</li></ul></div>
+    <div class="panel"><h2 style="margin-bottom:16px">Still open</h2><ul class="fixes">
+      <li><b>Handover to a person is not proven.</b>It is set up on phone calls, but no transfer has been tested there.</li>
+      <li><b>"Five zeros" can be misheard.</b>Saying each digit works.</li>
+      <li><b>"Plus 91" stays in the number.</b>The mock API still accepts it.</li>
+      <li><b>Hindi and Hinglish are part tested.</b>Only up to the account details.</li></ul></div></div></section>
+  <footer>Student case study for Mesa School. Test calls with mock data, not Airtel customers. Not affiliated with or endorsed by Airtel. <a href="https://github.com/agneshmp07/airtel-voice-agent/blob/main/test-log.md">Full test log</a>, <a href="one-pager.html">one-page note</a></footer>
+</main>
+<script>
+// Every number comes from results.json, written by build_results.py from Bolna's call logs.
+const HUMAN_RS = 36, REPLY_TARGET = 1.5, SOLVED_TARGET = 60; // human cost is an estimate: 3 minutes at Rs 12
+const $ = id => document.getElementById(id), rs = n => "Rs " + n.toFixed(1), sec = ms => (ms / 1000).toFixed(1) + " s";
+const el = (tag, cls = "", ...kids) => { const e = document.createElement(tag); e.className = cls; e.append(...kids); return e; };
+const icon = name => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), u = document.createElementNS("http://www.w3.org/2000/svg", "use"); s.setAttribute("class", "ico"); s.setAttribute("aria-hidden", "true"); u.setAttribute("href", "#" + name); s.append(u); return s; };
+const tag = (tone, sign, text) => el("span", "tag " + tone, icon(sign), text);
+const clock = s => `${Math.floor(s / 60)} min ${s % 60} s`, count = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+const MOOD = { Smooth: ["good", "check"], "Some friction": ["warn", "alert"], Frustrated: ["bad", "cross"] };
+const RESULT = { PASS: ["good", "check", "Pass"], FAIL: ["bad", "cross", "Fail"], INCOMPLETE: ["warn", "alert", "Not finished"], "NOT RUN": ["none", "dash", "Not run"] };
+const STEPS = [["Start", "ed"], ["Verified", ""], ["Area", " check"], ["Line", " test"], ["Result", ""]]; // second part is hidden on phones
+
+function filters(box, options, choose) {
+  options.forEach(([label, value], i) => { const b = el("button", "", label); b.type = "button"; b.setAttribute("aria-pressed", i === 0);
+    b.onclick = () => { [...box.children].forEach(x => x.setAttribute("aria-pressed", x === b)); choose(value); }; box.append(b); });
+}
+function route() {
+  const id = ["speed", "tests"].find(x => "#" + x === location.hash) || "overview";
+  ["overview", "speed", "tests"].forEach(x => { $(x).hidden = x !== id; });
+  $("verdict").hidden = id !== "overview";
+  document.querySelectorAll("nav a").forEach(a => a.hash === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  scrollTo(0, 0);
+}
+function show(d) {
+  const calls = d.people, total = calls.length, done = calls.filter(c => c.stage === 4), early = calls.filter(c => c.stage === 0), fresh = calls.filter(c => c.new_setup), freshDone = fresh.filter(c => c.stage === 4);
+  const solved = Math.round(100 * done.length / total), paid = calls.filter(c => c.rupees), avg = paid.reduce((s, c) => s + c.rupees, 0) / paid.length, // Bolna did not charge the failed-transfer call
+     narrow = matchMedia("(max-width: 960px)");
+  $("headline").textContent = `${early.length} of ${total} callers dropped before Asha could verify them`;
+  $("story").textContent = `She kept losing digits of their number. Since we fixed that, ${freshDone.length} of ${count(fresh.length, "call")} reached a result. These are test calls made by a person.`;
+
+  let picked = calls.reduce((a, c) => c.messages + c.lost > a.messages + a.lost ? c : a), mood = null;
+  const detail = $("detail");
+  function drawDetail() {
+    const facts = [["Length", clock(picked.seconds)], ["Caller messages", picked.messages], ["Speech Asha missed", picked.lost], ["Cost", picked.rupees ? rs(picked.rupees) : "Not charged"]];
+    detail.replaceChildren(el("h3", "", picked.stage === 4 ? "Reached a result" : `Dropped: ${picked.left_at.toLowerCase()}`), tag(...MOOD[picked.mood], picked.mood),
+      el("dl", "", ...facts.map(([k, v]) => el("div", "", el("dt", "", k), el("dd", "", String(v))))), el("p", "quiet", "Mood is our estimate from complaints and missed speech, not a rating."));
+    detail.lastChild.style.marginTop = "12px";
+  }
+  function drawCalls() {
+    const box = $("calls"), rows = calls.filter(c => !mood || c.mood === mood); $("detail") || document.querySelector(".journey").append(detail);
+    if (rows.length && !rows.includes(picked)) picked = rows[0];
+    const steps = el("div", "steps", ...STEPS.map((s, i) => { const x = el("span", "", el("b", "", String(rows.filter(c => c.stage >= i).length)), s[0], el("span", "long", s[1])); x.style.left = i * 25 + "%"; return x; }));
+    const head = el("div", "cols", el("span"), steps, el("span", "msgs", el("span", "long", "Caller "), "msgs"), el("span")); head.children[2].style.textAlign = "right";
+    document.querySelector(".journey").append(detail); detail.classList.remove("inline"); box.replaceChildren(head);
+    if (!rows.length) box.append(el("p", "empty", "No calls with this mood yet."));
+    let split = false;
+    rows.forEach(c => {
+      if (c.new_setup && !split) { split = true; box.append(el("p", "fix", "Number fix went live")); }
+      const at = c.stage === 4 ? 100 : (c.stage + .5) * 25, [tone, sign] = MOOD[c.mood];
+      const go = el("span", "go"), end = el("span", "end", icon(c.stage === 4 ? "check" : "cross")), track = el("span", "track c-" + tone, ...STEPS.map((_, i) => { const n = el("i"); n.style.left = i * 25 + "%"; return n; }), go, end);
+      go.style.width = end.style.left = at + "%";
+      const time = el("time", "", c.time), row = el("button", "call", time, track, el("span", "msgs", String(c.messages)), icon("next")); row.type = "button";
+      row.setAttribute("aria-pressed", c === picked); row.setAttribute("aria-label", `Call at ${c.time}: ${c.left_at}, ${count(c.messages, "caller message")}, ${c.mood}`);
+      row.onclick = () => { picked = c; [...box.querySelectorAll(".call")].forEach(r => r.setAttribute("aria-pressed", r === row)); drawDetail(); place(row); };
+      box.append(row); if (c === picked) place(row);
+    });
+    drawDetail();
+  }
+  function place(row) { if (narrow.matches) { row.after(detail); detail.classList.add("inline"); } }
+  filters($("moods"), [[`All ${total}`, null], ...Object.keys(MOOD).map(m => [`${m} ${calls.filter(c => c.mood === m).length}`, m])], m => { mood = m; drawCalls(); });
+  narrow.addEventListener("change", drawCalls); drawCalls();
+
+  const tried = calls.filter(c => c.handover), linked = tried.filter(c => !c.handover.includes("fail")), median = d.real_caller.median_ms;
+  const reading = (name, value, ok, range, note, bad = "Out of range") => {
+    const right = el("div", "range");
+    if (range) { const [at, from, to, max, label] = range, rail = el("div", "rail"), zone = el("div", "zone"), mark = el("div", "at"), text = el("small", "", label);
+      zone.style.left = 100 * from / max + "%"; zone.style.width = 100 * (to - from) / max + "%"; mark.style.left = 100 * Math.min(at / max, 1) + "%"; rail.append(zone);
+      from ? text.style.right = 0 : text.style.left = 0; right.append(rail, mark, text); } else { right.style.height = "auto"; right.append(el("p", "quiet", note)); }
+    $("readings").append(el("div", "reading", el("h3", "", name), el("div", "val", value), right, ok ? tag("good", "check", "In range") : tag("bad", "alert", bad)));
+  };
+  reading("Solved without a human", solved + "%", solved >= SOLVED_TARGET, [solved, SOLVED_TARGET, 100, 100, `Target: ${SOLVED_TARGET}% or more`]);
+  reading("Typical reply time", sec(median), median < REPLY_TARGET * 1000, [median / 1000, 0, REPLY_TARGET, 6, `Target: under ${REPLY_TARGET} s`]);
+  reading("Cost per call", rs(avg), avg < HUMAN_RS, [avg, 0, HUMAN_RS, 48, `Below a human call: about Rs ${HUMAN_RS} (estimate)`]);
+  reading("Handover to a person", `${linked.length} of ${tried.length}`, tried.length && linked.length === tried.length, null, "Bolna cannot transfer web calls, so web Asha offers a ticket. Phone transfer is set up but not tested.", "Not working");
+
+  const meter = (box, name, value, parts, max) => { const bar = el("div", "bar2"), sum = parts.reduce((s, p) => s + p[1], 0); bar.style.width = 100 * sum / max + "%";
+    parts.forEach(([cls, n, tip]) => { const i = el("i", cls); i.style.flex = n + " 0 0"; i.title = tip; bar.append(i); }); box.append(el("div", "meter", el("p", "", el("span", "", name), el("b", "", value)), bar)); return box.lastChild; };
+  const groups = [["Person calling", d.real_caller], ["Computer voice calling", d.scripted_caller]].filter(g => g[1]), sums = groups.map(g => Object.values(g[1].average_hops_ms).reduce((a, b) => a + b, 0));
+  groups.forEach(([name, g], i) => { const hops = Object.entries(g.average_hops_ms); meter($("waits"), `${name} (${g.replies} replies)`, sec(sums[i]), hops.map(([h, ms]) => [h, ms, `${h}: ${(ms / 1000).toFixed(2)} s`]), Math.max(...sums)).append(el("p", "quiet", hops.map(([h, ms]) => `${h[0].toUpperCase() + h.slice(1)} ${(ms / 1000).toFixed(2)} s`).join(", "))); });
+  const h = d.real_caller.average_hops_ms;
+  $("waitnote").textContent = `${Math.round(100 * h.hearing / sums[0])}% of the wait is Asha making sure the caller has finished. Slowest reply: ${sec(d.real_caller.worst_ms)}. Bars are averages.`;
+  const full = d.full_call && calls.find(c => c.id === d.full_call.id);
+  [["Asha, average call", avg, "asha"], ...(full ? [["Asha, full call to a ticket", full.rupees, "asha"]] : []), ["Human, 3 minutes (estimate)", HUMAN_RS, "human"]].forEach(([n, v, c]) => meter($("costs"), n, rs(v), [[c, v, rs(v)]], HUMAN_RS));
+
+  const pass = d.scenarios.filter(s => s.result === "PASS").length;
+  $("testhead").textContent = `${pass} of ${d.scenarios.length} test scenarios pass`;
+  const list = want => $("scenarios").replaceChildren(...d.scenarios.map((s, i) => [s, i]).filter(([s]) => !want || (want === "PASS") === (s.result === "PASS")).map(([s, i]) => el("li", "", el("span", "", `${i + 1}. ${s.name}`), tag(...(RESULT[s.result] || ["none", "dash", s.result])))));
+  filters($("results"), [["All", null], [`Pass ${pass}`, "PASS"], [`To fix or run ${d.scenarios.length - pass}`, "OTHER"]], list); list(null);
+  $("loading").remove(); route(); addEventListener("hashchange", route);
+}
+fetch("results.json").then(r => r.ok ? r.json() : Promise.reject(r.status)).then(show).catch(e => {
+  console.error(e); $("headline").textContent = "The results did not load"; $("story").textContent = "Check your connection, then try again.";
+  const b = el("button", "btn", "Try again"); b.style.justifySelf = "start"; b.onclick = () => location.reload(); $("verdict").append(b); $("loading").remove(); });
+</script>
+</body>
+</html>

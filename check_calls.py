@@ -61,8 +61,8 @@ def get(path):
 
 
 def executions():
-    agent_id = (ROOT / "agent" / "agent_id.txt").read_text().strip()
-    return get(f"/v2/agent/{agent_id}/executions").get("data", [])
+    ids = [(ROOT / "agent" / f).read_text().strip() for f in ("agent_id.txt", "web_agent_id.txt")]
+    return [e for i in ids for e in get(f"/v2/agent/{i}/executions").get("data", [])]
 
 
 def resolve(prefix, execs):

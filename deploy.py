@@ -1,8 +1,8 @@
-"""Create or update the Bolna agent from agent/ and tools/.
+"""Create or update the two Bolna agents from agent/ and tools/: phone, and web (no transfer).
 
 Usage: python deploy.py
 Reads BOLNA_API_KEY, MESA_API_KEY and TRANSFER_NUMBER from .env and fills every ${NAME}.
-First run creates the agent and saves its ID in agent/agent_id.txt; later runs update it.
+First run creates the agents and saves their IDs in agent/agent_id.txt and agent/web_agent_id.txt; later runs update them.
 Python standard library only. Never prints secret values.
 """
 import json
@@ -15,6 +15,21 @@ import urllib.request
 ROOT = pathlib.Path(__file__).parent
 API = "https://api.bolna.ai"
 ID_FILE = ROOT / "agent" / "agent_id.txt"
+WEB_ID_FILE = ROOT / "agent" / "web_agent_id.txt"
+
+# Bolna cannot transfer web calls, and a failed transfer leaves the caller in silence.
+# So the web agent has no transfer tool, and these lines of prompt.md change to match.
+WEB_LINES = {
+    "I couldn't verify your account. I can connect you to a person who can help. Shall I?": "I couldn't verify your account. Please call us from your phone to reach a person.",
+    "Offer a human for a recharge.": "Say a recharge will get them back online.",
+    "I can't check that right now. I can connect you to a person who can help. Shall I?": "I can't check that right now. Please call us from your phone to reach a person.",
+    "Offer a billing ticket or a human.": "Offer a billing ticket.",
+}
+WEB_HUMAN = """HUMAN
+- This is a web call, so you cannot connect the caller to anyone. Never say you will.
+- If they ask for a human, a technician or an engineer, say: "Sorry, I can't connect you to a person on a web call. I can raise a ticket for our team instead. Shall I?" Then follow the ticket rules.
+- If they are not verified, say: "Sorry, I can't connect you to a person on a web call. Please call us from your phone."
+"""
 
 
 def load_env():
@@ -45,16 +60,29 @@ def fill(text, env):
     return re.sub(r"\$\{([A-Z_]+)\}", sub, text)
 
 
-def build_body(env):
+def web_prompt(text):
+    for old, new in WEB_LINES.items():
+        if text.count(old) != 1:
+            sys.exit(f"prompt.md changed, so update WEB_LINES in deploy.py: {old[:50]!r}")
+        text = text.replace(old, new)
+    return re.sub(r"HUMAN\n(- .*\n)+", lambda _: WEB_HUMAN, text, count=1)
+
+
+def build_body(env, web=False):
     config = json.loads(fill((ROOT / "agent" / "config.json").read_text(encoding="utf-8"), env))
     tools, params = [], {}
     for f in sorted((ROOT / "tools").glob("*.json")):
         t = json.loads(fill(f.read_text(encoding="utf-8"), env))
+        if web and t["name"] == "transfer_call":
+            continue
         # Bolna stores pre_call_message in both places; fill both so the filler line plays.
         params[t["name"]] = {**t.pop("value"), "pre_call_message": t.get("pre_call_message")}
         tools.append(t)
     config["tasks"][0]["tools_config"]["api_tools"] = {"tools": tools, "tools_params": params}
     prompt = (ROOT / "agent" / "prompt.md").read_text(encoding="utf-8")
+    if web:
+        prompt = web_prompt(prompt)
+        config["agent_name"] += " (web)"
     return {"agent_config": config, "agent_prompts": {"task_1": {"system_prompt": prompt}}}
 
 
@@ -72,11 +100,10 @@ def request(method, path, key, body=None, secrets=()):
         return e.code, text
 
 
-def main():
-    env = load_env()
-    body = build_body(env)
+def deploy(env, id_file, web):
+    body = build_body(env, web)
     secrets = [env["BOLNA_API_KEY"], env["MESA_API_KEY"], env["TRANSFER_NUMBER"]]
-    agent_id = ID_FILE.read_text().strip() if ID_FILE.exists() else ""
+    agent_id = id_file.read_text().strip() if id_file.exists() else ""
     if agent_id:
         status, text = request("PUT", f"/v2/agent/{agent_id}", env["BOLNA_API_KEY"], body, secrets)
         action = "Updated"
@@ -87,9 +114,15 @@ def main():
         sys.exit(f"Bolna said HTTP {status}: {text[:800]}")
     if not agent_id:
         agent_id = json.loads(text)["agent_id"]
-        ID_FILE.write_text(agent_id + "\n")
+        id_file.write_text(agent_id + "\n")
     print(f"{action} agent {agent_id} (HTTP {status})")
     print(f"Find it at https://platform.bolna.ai under the name: {body['agent_config']['agent_name']}")
+
+
+def main():
+    env = load_env()
+    deploy(env, ID_FILE, web=False)
+    deploy(env, WEB_ID_FILE, web=True)
 
 
 if __name__ == "__main__":

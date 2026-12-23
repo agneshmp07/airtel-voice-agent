@@ -1,0 +1,221 @@
+{
+  "updated": "2026-12-23",
+  "runs": 34,
+  "calls": 49,
+  "failed_runs": 14,
+  "real_caller": {
+    "calls": 2,
+    "replies": 34,
+    "median_ms": 2033,
+    "worst_ms": 5293,
+    "average_hops_ms": {
+      "hearing": 1784,
+      "thinking": 619,
+      "voice": 116
+    }
+  },
+  "scripted_caller": {
+    "calls": 27,
+    "replies": 157,
+    "median_ms": 1640,
+    "worst_ms": 2584,
+    "average_hops_ms": {
+      "hearing": 1011,
+      "thinking": 561,
+      "voice": 112
+    }
+  },
+  "full_call": {
+    "id": "3c358273",
+    "seconds": 130.8,
+    "us_cents": 13.75
+  },
+  "stages": [
+    "Call started",
+    "Account verified",
+    "Area checked",
+    "Line tested, self-fix given",
+    "Reached a result"
+  ],
+  "people": [
+    {
+      "id": "2f559605",
+      "time": "11:29",
+      "seconds": 35,
+      "messages": 3,
+      "lost": 6,
+      "stage": 0,
+      "left_at": "Giving their details",
+      "mood": "Frustrated",
+      "rupees": 5.1,
+      "new_setup": false,
+      "handover": null
+    },
+    {
+      "id": "fa0aff14",
+      "time": "11:31",
+      "seconds": 90,
+      "messages": 6,
+      "lost": 3,
+      "stage": 3,
+      "left_at": "During the self-fix",
+      "mood": "Some friction",
+      "rupees": 10.1,
+      "new_setup": false,
+      "handover": null
+    },
+    {
+      "id": "ed1453b0",
+      "time": "11:38",
+      "seconds": 45,
+      "messages": 4,
+      "lost": 3,
+      "stage": 0,
+      "left_at": "Giving their details",
+      "mood": "Some friction",
+      "rupees": 5.1,
+      "new_setup": false,
+      "handover": null
+    },
+    {
+      "id": "7cc9e5ca",
+      "time": "11:44",
+      "seconds": 131,
+      "messages": 20,
+      "lost": 15,
+      "stage": 0,
+      "left_at": "Giving their details",
+      "mood": "Frustrated",
+      "rupees": 12.7,
+      "new_setup": false,
+      "handover": null
+    },
+    {
+      "id": "1b8280b9",
+      "time": "11:49",
+      "seconds": 152,
+      "messages": 21,
+      "lost": 27,
+      "stage": 0,
+      "left_at": "Handover failed",
+      "mood": "Frustrated",
+      "rupees": 0.0,
+      "new_setup": false,
+      "handover": "transfer-failed"
+    },
+    {
+      "id": "974b3093",
+      "time": "11:54",
+      "seconds": 107,
+      "messages": 21,
+      "lost": 15,
+      "stage": 0,
+      "left_at": "Giving their details",
+      "mood": "Some friction",
+      "rupees": 10.1,
+      "new_setup": false,
+      "handover": null
+    },
+    {
+      "id": "936d700e",
+      "time": "11:57",
+      "seconds": 105,
+      "messages": 21,
+      "lost": 11,
+      "stage": 0,
+      "left_at": "Giving their details",
+      "mood": "Frustrated",
+      "rupees": 10.1,
+      "new_setup": false,
+      "handover": null
+    },
+    {
+      "id": "3c358273",
+      "time": "12:16",
+      "seconds": 131,
+      "messages": 11,
+      "lost": 3,
+      "stage": 4,
+      "left_at": "Finished",
+      "mood": "Smooth",
+      "rupees": 12.7,
+      "new_setup": true,
+      "handover": null
+    },
+    {
+      "id": "9383ee85",
+      "time": "12:59",
+      "seconds": 185,
+      "messages": 25,
+      "lost": 3,
+      "stage": 4,
+      "left_at": "Finished",
+      "mood": "Smooth",
+      "rupees": 19.3,
+      "new_setup": true,
+      "handover": null
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "Happy path (Kiran)",
+      "result": "PASS",
+      "run": 29
+    },
+    {
+      "name": "Outage (Rohit)",
+      "result": "PASS",
+      "run": 19
+    },
+    {
+      "name": "Data used up (Sneha)",
+      "result": "PASS",
+      "run": 20
+    },
+    {
+      "name": "Wrong last 4, twice",
+      "result": "PASS",
+      "run": 34
+    },
+    {
+      "name": "Unknown number",
+      "result": "PASS",
+      "run": 24
+    },
+    {
+      "name": "Says no to the ticket",
+      "result": "NOT RUN",
+      "run": null
+    },
+    {
+      "name": "Asks for a human",
+      "result": "INCOMPLETE",
+      "run": 33
+    },
+    {
+      "name": "Messy number with +91",
+      "result": "FAIL",
+      "run": 28
+    },
+    {
+      "name": "Slow tool",
+      "result": "NOT RUN",
+      "run": null
+    },
+    {
+      "name": "Tool fails (401)",
+      "result": "NOT RUN",
+      "run": null
+    },
+    {
+      "name": "Off-topic: change my plan",
+      "result": "PASS",
+      "run": 25
+    },
+    {
+      "name": "Repeat the ticket ID",
+      "result": "INCOMPLETE",
+      "run": 22
+    }
+  ]
+}

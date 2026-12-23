@@ -1,7 +1,7 @@
 {
   "name": "transfer_call",
-  "description": "Use when the caller asks for a human or accepts your offer of one.",
-  "pre_call_message": "Sure, I am connecting you to a person now. Please stay on the line.",
+  "description": "Use when the caller asks for a human, wants to speak to a technician now, or accepts your offer of a person. Not for a technician visit.",
+  "pre_call_message": "Let me try to connect you to a person. Please stay on the line.",
   "parameters": {
     "type": "object",
     "properties": {

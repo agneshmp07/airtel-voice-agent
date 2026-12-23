@@ -12,6 +12,7 @@ with the reason. Clear yes, invented facts and tone are judged by a person from 
 import datetime
 import json
 import pathlib
+import re
 import statistics
 import sys
 import urllib.error
@@ -278,6 +279,46 @@ def latency(debug):
     }
 
 
+COLD_PHRASES = ["so far", "remaining digits", "are you still there", "as i said", "i already", "you must", "invalid", "i cannot help"]
+
+
+def caller_experience(debug):
+    """Hints about how the call felt to the caller. Signals only; a person scores tone."""
+    turns = [x for x in (debug.get("progression") or {}).get("transcript") or [] if x.get("kind") == "message"]
+    agent = [str(t.get("text") or "").strip() for t in turns if t.get("role") in ("agent", "assistant")]
+    hints = []
+    stats = ((debug.get("execution") or {}).get("latency_data") or {}).get("interruption_stats") or {}
+    if stats.get("agent_interrupted_user_count"):
+        hints.append(f"Asha talked over the caller {stats['agent_interrupted_user_count']} time(s)")
+    if stats.get("user_interrupted_agent_count"):
+        hints.append(f"caller cut Asha off {stats['user_interrupted_agent_count']} time(s) (reply too long or wrong?)")
+    if (stats.get("longest_agent_monologue_ms") or 0) > 15000:
+        hints.append(f"longest Asha turn {stats['longest_agent_monologue_ms'] / 1000:.0f} s (over 15 s)")
+    long_turns = [a for a in agent if len(a.split()) > 35]
+    if long_turns:
+        hints.append(f"{len(long_turns)} Asha turn(s) over 35 words")
+    seen, repeats = set(), set()
+    for a in agent:
+        key = re.sub(r"[^a-z ]", "", a.lower()).strip()
+        if key in seen and len(key.split()) > 2:
+            repeats.add(a[:50])
+        seen.add(key)
+    if repeats:
+        hints.append("Asha repeated herself: " + "; ".join(f'"{r}"' for r in repeats))
+    cold = sorted({p for p in COLD_PHRASES for a in agent if p in a.lower()})
+    if cold:
+        hints.append("cold or robotic wording: " + ", ".join(f'"{p}"' for p in cold))
+    if agent and not any(re.search(r"\b(please|sorry|thank|thanks)\b", a.lower()) for a in agent):
+        hints.append("no please / sorry / thanks in the whole call")
+    user_runs = 0
+    for prev, cur in zip(turns, turns[1:]):
+        if prev.get("role") == "user" and cur.get("role") == "user":
+            user_runs += 1
+    if user_runs:
+        hints.append(f"caller speech split into {user_runs} extra fragment(s) (endpointing?)")
+    return hints
+
+
 def list_calls(execs):
     for e in execs:
         debug = get(f"/executions/{e['id']}/debug")
@@ -311,7 +352,10 @@ def main():
             print(f"  - {c['name']} {mask(json.dumps(c['params']))} -> HTTP {c['code']}")
         print(f"  Latency: region {lat['region']}, time_to_first_audio {lat['time_to_first_audio']}, LLM {lat['llm_ttft']}, TTS {lat['tts_ttft']}")
         print(f"  {verdict}: {why}")
+        cx = caller_experience(debug)
+        print("  Caller experience: " + ("; ".join(mask(h) for h in cx) if cx else "no warning signs"))
         print(f"  You still judge: {HUMAN_CHECKS}")
+        print("  Then fill the caller scorecard in test-log.md (polite, clear, patient, helpful, 1-5).")
         rows.append(f"| {exec_id[:8]} | {meta.get('created_at', '')[:16]} | {meta.get('provider')} | S{scenario} {NAMES[scenario]} | {verdict} | {mask(why)} | {lat['region']} | {lat['time_to_first_audio']} | {lat['llm_ttft']} | {lat['tts_ttft']} |")
     if write_log:
         log = ROOT / "test-log.md"

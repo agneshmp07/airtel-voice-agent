@@ -38,7 +38,7 @@
           "model": "saaras:v4",
           "language": "en",
           "stream": true,
-          "endpointing": 250,
+          "endpointing": 500,
           "keywords": "Airtel, Xstream Fiber, Koramangala, Powai",
           "fallbacks": [
             {

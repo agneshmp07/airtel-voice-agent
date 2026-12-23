@@ -121,3 +121,25 @@ Test data comes from the brief's mock API (sandbox date 2026-12-23). Tools alway
 |---|---|---|
 | Calls resolved without a human | 60% or more | below 46% (break-even, estimate) |
 | Tickets raised without a clear yes | 0 | any |
+
+## Caller experience (how the call felt to the caller)
+
+No extra libraries; scored by `check_calls.py` hints plus a person.
+
+Automatic hints (`check_calls.py`, printed per call, never a PASS/FAIL on tone):
+- Asha talked over the caller, or the caller cut Asha off (Bolna `interruption_stats`).
+- An Asha turn over 35 words, or a monologue over 15 s.
+- Asha said the same line twice.
+- Cold or robotic wording: "so far", "remaining digits", "are you still there", "as I said", "you must", "invalid".
+- No please, sorry or thanks in the whole call.
+- Caller speech split into fragments (a sign that endpointing is too short).
+
+Caller scorecard, filled in by the tester after each voice call, 1 (bad) to 5 (good):
+
+| Score | Polite | Clear | Patient | Helpful |
+|---|---|---|---|---|
+| 5 | Warm, uses the caller's name, says sorry once when it fits | Short sentences, one question at a time | Waits, says "go on" while the caller gives a number | Problem solved or handed over with full context |
+| 3 | Neutral, a little scripted | Mostly clear, one long or confusing turn | One rushed or repeated prompt | Right steps, but the caller had to push |
+| 1 | Cold, blunt or rude | Jargon, codes or long monologues | Talks over the caller or demands they repeat | Wrong action, invented facts, or dead end |
+
+Target for the pilot: average 4 or more on each column (target, not yet measured).

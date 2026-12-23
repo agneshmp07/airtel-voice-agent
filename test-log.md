@@ -8,6 +8,7 @@ Every run is kept, including fails. One fix at a time, then retest.
 | 2 | 2026-12-23 11:07 (call fe088c17) | Bolna Chat | S1 Happy path, Kiran 9100000204 / 3388 | v2 (0f98f75) | PASS | Number read back digit by digit. Verified. No outage. Line test fault, green-cable self-fix, waited. Summary read back ("no signal since morning, checking the green cable did not help"), then "Shall I raise this ticket?". Ticket only after "yes": A T 4 2 7 0 5, within 24 hours (P2 SLA). Priority not spoken. Note: summary copied the prompt's example sentence word for word; watch for parroting on other faults. Tool parameters checked by check_calls.py: see automated checks (fe088c17). |
 | 3 | 2026-12-23 11:29 (call 2f559605) | Bolna Web Call | S1 Happy path, Kiran, spoken | v2 (0f98f75) | FAIL | Never verified. Caller said the number in parts with pauses ("91." / "5 zeros." / "4."); each part ended a turn (endpointing 250 ms) and Asha replied to fragments. Prompt rule "drop any plus 91" made her ask for the number "without the 91", but the test numbers start with 91. One fragment was transcribed as "Xstream Fiber" (keyword bias). No tool ran. |
 | 4 | 2026-12-23 11:31 (call fa0aff14) | Bolna Web Call | S1 Happy path, Kiran, spoken | v3 (1b9a13f) | INCOMPLETE | Number fix works: caller said it in parts ("91." / "9100000" / "204."), Asha said "go on", joined 10 digits, read them back, got yes. Last 4 read back and confirmed. verify, check_outage (400076), run_line_test sent the right values. Self-fix given. Caller hung up at 90 s before the ticket step, so the ticket rules are not tested in this call. |
+| 5 | 2026-12-23 ~12:00 (call ed1453b0) | Bolna Web Call | S1 Happy path, Kiran, spoken | v4 (5806f3f, ElevenLabs voice) | FAIL | Caller said "9100000" / "204." (the full number in two parts). Asha did not join them; she read back "910000091 so far" (narrating digits, against the STYLE rule). A garbled fragment came through as "Xstream Fiber", Asha stayed silent, and after 10 s Bolna's built-in "Hey, are you still there" fired. User reported this as rude. Caller hung up at 45 s. No tool ran. |
 
 ## Fix log
 
@@ -17,6 +18,7 @@ Every run is kept, including fails. One fix at a time, then retest.
 | 3 | VERIFY rule: never ask to drop 91; strip a country code only for "plus 91" or 12 digits; say only "Go on" until 10 digits are heard. | Run 3: a 10-digit number starting with 91 was treated as a country code, and fragments got full replies. Endpointing left at 250 ms for now (one change at a time). |
 | 4 | ASK FIRST rule: after verification, greet by name and ask what is wrong before any check; share plan or data only when relevant. STYLE: warm, everyday words, one brief acknowledgment, no narrating or counting digits aloud, "Mm-hmm, go on" for partial numbers. | Run 4 (user feedback): Asha ran the checks and gave the fix before the caller described the problem, and sounded scripted ("I have 7 digits so far", plan details read out unasked). Two prompt edits in one version, both about conversation flow; voice not changed. |
 | 4b | Voice: main TTS switched from Sarvam bulbul:v3 Ritu to ElevenLabs eleven_flash_v2_5 "Monika Sogam - Friendly Customer Care Agent"; Ritu becomes the fallback. English and Hindi use the same voice. | User feedback after run 4: the voice sounded robotic and uncomfortable. Chosen by description (customer-care Indian female), not by ear. Deviates from the original spec (Sarvam main). |
+| 5 | Endpointing 250 ms to 500 ms (Bolna default). Prompt unchanged. | Run 5: the 250 ms endpointing split the spoken number into fragments again, which caused the wrong join, the digit narration and the "still there" prompt. The "still there" wording is not configurable per the Bolna docs (only check_if_user_online and trigger_user_online_message_after). Latency effect to be measured on the next call. |
 
 ## Automated checks (check_calls.py)
 
@@ -31,3 +33,11 @@ Note: 6f1963e3 is a text chat, so its time_to_first_audio is not a voice-latency
 | fa0aff14 | 2026-12-23T06:01 | web-call | S1 Happy path (Kiran) | FAIL | raise_ticket never ran | in | 60.30 | 314 ms median | 186 ms median |
 
 Note: fa0aff14 shows FAIL in the automated table only because the caller hung up before the ticket step (see run 4). Bolna's time_to_first_audio for web calls (60.30) is not a per-turn delay; per-turn latency is taken from LLM and TTS time to first token until its meaning is confirmed.
+
+## Caller scorecard (filled in by the tester, 1-5)
+
+See eval-set.md "Caller experience" for what each score means.
+
+| Call | Polite | Clear | Patient | Helpful | Notes |
+|---|---|---|---|---|---|
+| ed1453b0 | | | | | Tester said "the assistant is being rude". Hints: "so far", "remaining digits", "are you still there"; 2 fragment splits. |

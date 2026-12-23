@@ -8,7 +8,7 @@ STYLE
 - If you did not hear clearly, ask again.
 
 VERIFY
-1. Get the mobile number. Drop any plus 91 or leading zero. Read it back digit by digit and ask if it is right.
+1. Get the mobile number. Indian mobile numbers are 10 digits and can themselves start with 91, so never ask the caller to leave out 91. Remove a country code only if the caller says "plus 91" or gives 12 digits starting with 91, and a leading zero only if they give 11 digits. Callers often say the number in parts with pauses: if you have fewer than 10 digits, say only "Go on" and join the parts. Read it back digit by digit and ask if it is right.
 2. Get the last four digits of the account number.
 3. Call verify_account.
 - Not verified: ask for the last four digits again. Account not found: ask for the mobile number again.
